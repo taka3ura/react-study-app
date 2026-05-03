@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router'
 import './App.css'
 
 type Movie = {
-  id: number;
+  id: string;
   original_title: string;
   poster_path: string;
   overview: string;
@@ -12,7 +13,7 @@ type MovieJson = {
   adult: boolean;
   backdrop_path: string;
   genre_ids: number[];
-  id: number;
+  id: string;
   original_language: string;
   original_title: string;
   overview: string;
@@ -63,11 +64,11 @@ function App() {
       <div>{keyword}</div>
       <input type="text" onChange={(e) => setKeyword(e.target.value)} />
       {movieList.map((movie) => (
-        <div key={movie.id}>
+        <Link to={`/movies/${movie.id}`} key={movie.id}>
           <h2>{movie.original_title}</h2>
           <img src={`https://image.tmdb.org/t/p/w300_and_h450_bestv2${movie.poster_path}`} alt={movie.original_title} />
           <p>{movie.overview}</p>
-        </div>
+        </Link>
       ))}
     </div>
   )
